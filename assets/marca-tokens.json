@@ -1,0 +1,75 @@
+{
+  "name": "Lumbra",
+  "version": 1,
+  "color": {
+    "themes": [
+      {"id": "oscuro", "name": "Oscuro (principal)"},
+      {"id": "claro", "name": "Claro (papel)"}
+    ],
+    "tokens": [
+      {"name": "sombra", "value": {"oscuro": "#14100C", "claro": "#F4EADC"}, "usage": "Fondo de página. Un oscuro cálido, marrón casi negro: nunca #000. En claro, papel a la luz de una lámpara."},
+      {"name": "sombra-alta", "value": {"oscuro": "#1F1813", "claro": "#FBF5EC"}, "usage": "Superficies elevadas: tarjetas de herramienta, paneles, campos de texto."},
+      {"name": "sombra-linea", "value": {"oscuro": "#3D3026", "claro": "#D6C3AA"}, "usage": "Separadores y filetes decorativos. No sirve como borde de control (contraste 1,5:1)."},
+      {"name": "borde", "value": {"oscuro": "#7A6450", "claro": "#8E7862"}, "usage": "Borde de campos, botones secundarios y controles. Cumple 3:1 sobre sombra y sombra-alta en los dos temas."},
+      {"name": "texto", "value": {"oscuro": "#F2E6D6", "claro": "#24180E"}, "usage": "Texto principal sobre sombra, sombra-alta y halo (más de 11:1 en ambos temas)."},
+      {"name": "texto-suave", "value": {"oscuro": "#B5A08A", "claro": "#6A5440"}, "usage": "Texto secundario, ayudas y metadatos sobre sombra y sombra-alta (6:1 o más)."},
+      {"name": "lumbre", "value": {"oscuro": "#F2A541", "claro": "#C9771F"}, "usage": "La luz de la marca, ámbar de filamento. Rellenos: botón principal, el foco de luz de cada pantalla, el cono del logo. Una sola fuente de luz por vista. En claro no se usa para texto."},
+      {"name": "lumbre-texto", "value": {"oscuro": "#F2A541", "claro": "#9A520C"}, "usage": "Enlaces y texto destacado en ámbar sobre sombra o sombra-alta (9:1 oscuro, 4,9:1 claro)."},
+      {"name": "sobre-lumbre", "value": {"oscuro": "#1A1108", "claro": "#1A1108"}, "usage": "Texto e iconos encima de un relleno lumbre (9:1 oscuro, 5,4:1 claro). Nunca blanco sobre ámbar."},
+      {"name": "brasa", "value": {"oscuro": "#E0813A", "claro": "#A84F14"}, "usage": "Acento secundario, el naranja de la brasa: estados activos, el control Lumbre de los plugins, detalles. Legible como texto sobre sombra (6,6:1 y 4,6:1)."},
+      {"name": "tungsteno", "value": {"oscuro": "#FFD98A", "claro": "#F2C66B"}, "usage": "El punto más caliente: el filamento, el centro de un resplandor, el indicador encendido. Solo en piezas pequeñas."},
+      {"name": "halo", "value": {"oscuro": "#3A2612", "claro": "#F8DDB0"}, "usage": "Tinte ámbar suave para la zona iluminada: fondo de la herramienta activa o del resultado. El texto va en texto."},
+      {"name": "noche", "value": {"oscuro": "#7F93C9", "claro": "#3E4F86"}, "usage": "Contrapunto frío, el azul de la noche fuera de la ventana. Muy poco: etiquetas de idioma, gráficos de comparación. Nunca compite con lumbre."},
+      {"name": "chispa", "value": {"oscuro": "#E86A55", "claro": "#B23A26"}, "usage": "Errores y avisos. Legible sobre sombra (6:1 y 5:1). Siempre acompañada de texto, no solo color."}
+    ]
+  },
+  "type": {
+    "families": {
+      "display": "Fraunces, Georgia, serif",
+      "sans": "\"Instrument Sans\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "groups": [
+      {"name": "Display", "family": "display", "styles": [
+        {"name": "display-xl", "fontSize": "72px", "lineHeight": "76px", "fontWeight": 400, "letterSpacing": "-0.02em", "sample": "Luz cálida en la sombra", "usage": "Titular de portada. Una vez por página."},
+        {"name": "display-l", "fontSize": "48px", "lineHeight": "54px", "fontWeight": 400, "letterSpacing": "-0.015em", "sample": "Buscador de rimas", "usage": "Título de cada herramienta o plugin."},
+        {"name": "titulo", "fontSize": "28px", "lineHeight": "34px", "fontWeight": 500, "sample": "Cómo funciona", "usage": "Títulos de sección."}
+      ]},
+      {"name": "Texto", "family": "sans", "styles": [
+        {"name": "cuerpo-l", "fontSize": "19px", "lineHeight": "30px", "fontWeight": 400, "sample": "Herramientas gratis para componer y producir, hechas por un músico.", "usage": "Entradilla bajo un titular."},
+        {"name": "cuerpo", "fontSize": "16px", "lineHeight": "26px", "fontWeight": 400, "sample": "Escribe un verso y te devuelvo las rimas consonantes y asonantes.", "usage": "Texto corrido e interfaz."},
+        {"name": "etiqueta", "fontSize": "12px", "lineHeight": "16px", "fontWeight": 600, "letterSpacing": "0.08em", "sample": "HERRAMIENTA GRATIS", "usage": "Etiquetas en mayúsculas, categorías, botones pequeños."}
+      ]},
+      {"name": "Datos", "family": "mono", "styles": [
+        {"name": "dato-xl", "fontSize": "44px", "lineHeight": "48px", "fontWeight": 500, "sample": "500 ms", "usage": "El resultado principal de una calculadora (BPM, ms, Hz, sílabas)."},
+        {"name": "dato", "fontSize": "14px", "lineHeight": "20px", "fontWeight": 400, "sample": "120 BPM · 1/4 = 500 ms", "usage": "Valores, tablas de resultados, parámetros de plugin."}
+      ]}
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {"name": "space-1", "value": "4px", "usage": "Separación entre icono y texto."},
+      {"name": "space-2", "value": "8px", "usage": "Huecos dentro de un control."},
+      {"name": "space-3", "value": "12px", "usage": "Relleno vertical de botones y campos."},
+      {"name": "space-4", "value": "16px", "usage": "Relleno de tarjetas pequeñas, separación entre campos."},
+      {"name": "space-6", "value": "24px", "usage": "Relleno de tarjetas de herramienta, márgenes en móvil."},
+      {"name": "space-8", "value": "32px", "usage": "Separación entre bloques dentro de una sección."},
+      {"name": "space-12", "value": "48px", "usage": "Margen lateral en escritorio."},
+      {"name": "space-24", "value": "96px", "usage": "Separación entre secciones: mucha sombra alrededor de la luz."}
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {"name": "radius-sm", "value": "4px", "usage": "Etiquetas y chips."},
+      {"name": "radius-md", "value": "10px", "usage": "Botones y campos."},
+      {"name": "radius-lg", "value": "20px", "usage": "Tarjetas y paneles: curvas de pantalla de lámpara."},
+      {"name": "radius-full", "value": "999px", "usage": "Pastillas, perillas, indicadores encendidos."}
+    ]
+  },
+  "shadow": {
+    "tokens": [
+      {"name": "resplandor", "value": {"oscuro": "0 0 64px 4px rgba(242,165,65,0.22)", "claro": "0 12px 40px rgba(154,82,12,0.16)"}, "usage": "El brillo de la única fuente de luz de la vista: el botón principal o la herramienta activa. Nunca en más de un elemento a la vez."},
+      {"name": "elevacion", "value": {"oscuro": "0 8px 24px rgba(0,0,0,0.45)", "claro": "0 4px 16px rgba(36,24,14,0.10)"}, "usage": "Menús y paneles que flotan sobre la página."}
+    ]
+  }
+}
