@@ -144,7 +144,7 @@ select{height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--borde
 .volver[hidden]{display:none}
 html{scroll-behavior:smooth}
 @media (max-width:720px){
-  .wrap{padding:0 20px}
+  .wrap{padding-left:20px;padding-right:20px}
   .hero h1{font-size:44px;line-height:48px}
   .cab-tool h1{font-size:40px;line-height:46px}
   .titulo-sec h2{font-size:38px;line-height:44px}
