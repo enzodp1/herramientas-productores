@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contador de sílabas métricas con sinalefa para versos y canciones · Lumbra</title>
+<meta name="description" content="Cuenta las sílabas de tus versos con sinalefa y acento final. Pega una letra o un poema, mira qué verso se descuadra y ajusta las uniones a como lo cantas. Gratis y sin registro.">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/estilo.css">
+</head>
+<body>
+
+<header class="wrap cabecera">
+  <a href="/" class="marca"><img src="/assets/logo.svg" alt=""><span>lumbra</span></a>
+  <nav class="nav" aria-label="Principal">
+    <a href="/#herramientas">Herramientas</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p class="miga"><a href="/">Inicio</a> / Contador de sílabas</p>
+
+  <div class="cab-tool">
+    <p class="etiqueta" style="color:var(--ambar)">LETRA</p>
+    <h1>Contador de sílabas métricas</h1>
+    <p>Pega tu letra o tu poema y te digo cuántas sílabas tiene cada verso, con las sinalefas ya contadas. Si un verso se sale de la medida del resto, lo verás al momento.</p>
+  </div>
+
+  <section class="panel-tool" id="contador" aria-label="Contador de sílabas">
+    <div class="letra">
+      <div class="letra-cab">
+        <label for="texto">Tu letra, un verso por línea</label>
+        <div class="acciones">
+          <button type="button" class="accion" id="ejemplo">Ver un ejemplo</button>
+          <button type="button" class="accion" id="copiar" hidden>Copiar con números</button>
+          <button type="button" class="accion" id="borrar" hidden>Borrar</button>
+        </div>
+      </div>
+      <textarea id="texto" autocomplete="off" spellcheck="false" placeholder="Escribe o pega aquí tus versos. Deja una línea en blanco entre estrofas."></textarea>
+    </div>
+    <a href="#como-funciona" class="ir-info">Cómo se cuentan las sílabas de un verso ↓</a>
+    <p class="estado" id="estado" aria-live="polite" hidden></p>
+    <div class="resultados" id="resultados" hidden></div>
+  </section>
+
+  <article class="texto-largo" id="como-funciona">
+    <h2>Cómo usar el contador</h2>
+    <p>Escribe un verso por línea y deja una línea en blanco entre estrofas. El número grande son las <strong>sílabas métricas</strong>. Debajo tienes las <strong>cantadas</strong>: las que suenan de verdad, que suelen ser las notas que necesita la melodía.</p>
+    <p>Las sílabas claras son las que llevan el acento. El arco entre dos vocales quiere decir que se dicen juntas; la línea de puntos, que van separadas. <strong>Toca cualquiera de los dos para cambiarlo</strong> y el verso se vuelve a contar. Así el resultado se ajusta a cómo lo cantas tú, no solo a la norma.</p>
+    <p>Si en una estrofa hay una medida que se repite, te marco los versos que se alejan de ella, por ejemplo <code>+2 que el resto</code>. No siempre es un error: a veces ese verso largo es justo el que le da vida. Pero si algo te suena atropellado al cantarlo, empieza por ahí.</p>
+    <p>Puedes poner los nombres de las partes entre corchetes, como <code>[Estribillo]</code>: no cuentan como verso.</p>
+
+    <h2>Cómo se cuentan las sílabas de un verso</h2>
+    <p>Las sílabas de un verso no son la suma de las sílabas de sus palabras. Cambian por dos cosas: las uniones entre palabras y el acento del final.</p>
+    <h3>La sinalefa</h3>
+    <p>Cuando una palabra acaba en vocal y la siguiente empieza por vocal, se dicen en una sola sílaba. La <em>h</em> no cuenta, porque no suena. Este verso de Espronceda tiene diez sílabas si cuentas palabra a palabra y ocho cuando lo dices:</p>
+    <p class="ejemplo-verso">vien-to‿en po-pa‿a to-da ve-la → 8</p>
+    <h3>El acento final</h3>
+    <ul>
+      <li>Si el verso acaba en palabra <strong>aguda</strong> (<em>canción</em>, <em>amor</em>, <em>sol</em>), se suma una.</li>
+      <li>Si acaba en <strong>llana</strong> (<em>noche</em>, <em>camino</em>), se queda igual.</li>
+      <li>Si acaba en <strong>esdrújula</strong> (<em>lágrima</em>, <em>música</em>), se resta una.</li>
+    </ul>
+    <p>Tiene su lógica musical: el oído mide hasta el último acento. Por eso <em>un velero bergantín</em>, con siete sílabas, encaja con <em>con diez cañones por banda</em>, que tiene ocho. El último golpe cae en el mismo sitio.</p>
+
+    <h2>Métricas o cantadas: cuál te sirve</h2>
+    <ul>
+      <li>Para saber si dos versos <strong>caben en la misma melodía</strong>, compara las métricas: te dicen si el último acento cae en el mismo punto.</li>
+      <li>Para saber <strong>cuántas notas</strong> necesitas, mira las cantadas.</li>
+      <li>Para una décima, un soneto o un haiku, usa las métricas, que son las que pide la norma.</li>
+    </ul>
+    <p>Que dos versos midan lo mismo no asegura que encajen: los acentos de dentro también cuentan. Compara dónde caen las sílabas claras de un verso y del siguiente. Si en la primera estrofa el golpe fuerte va en la tercera sílaba y en la segunda va en la cuarta, la melodía te obligará a acentuar una palabra donde no toca.</p>
+
+    <h2>Qué tiene en cuenta el contador</h2>
+    <ul>
+      <li><strong>Diptongos e hiatos.</strong> <em>Tiempo</em> tiene dos sílabas y <em>poeta</em>, tres. Si cantas <em>poeta</em> en dos, une las vocales tocando entre ellas.</li>
+      <li><strong>La y entre vocales.</strong> En <em>luna y agua</em> la <em>y</em> se va con la palabra de después: <em>lu-na-ya-gua</em>.</li>
+      <li><strong>Palabras que empiezan por hie- o hue-.</strong> <em>La hierba</em> no hace sinalefa, porque al hablar suena una consonante.</li>
+      <li><strong>Pausas.</strong> Un punto, una interrogación o unos puntos suspensivos separan las vocales. La coma no, aunque puedes separarlas tú.</li>
+      <li><strong>Cómo se escribe en la calle.</strong> Entiende <em>pa’</em>, <em>to’</em> o <em>cansao</em>, y algunas palabras en inglés frecuentes en letras en español.</li>
+      <li><strong>Tildes olvidadas.</strong> Si escribes <code>corazon</code>, entiende <code>corazón</code>.</li>
+    </ul>
+    <p>Hay versos que admiten más de una lectura, sobre todo cuando se juntan dos vocales acentuadas. El contador propone la más habitual y tú decides. Los números en cifras no los cuenta: escríbelos con letras.</p>
+
+    <h2>Y si un verso no cuadra</h2>
+    <ul>
+      <li>Antes de cambiar la idea, prueba con los artículos y los pronombres: son lo primero que sobra.</li>
+      <li>Para ganar o perder una sílaba sin tocar el sentido, cambia el tiempo del verbo (<em>he querido</em> por <em>quise</em>) o el orden de las palabras.</li>
+      <li>Si lo que falla es la palabra del final, busca otra con la misma medida en el <a href="/rimas/">buscador de rimas</a>: las ordena por número de sílabas.</li>
+    </ul>
+    <p>Lo ha hecho Enzo Pazos, compositor y productor. Funciona entero en tu navegador: tu letra no se envía a ningún sitio. Se queda guardada solo en este dispositivo para que no la pierdas al cerrar, y se elimina con el botón <strong>Borrar</strong>.</p>
+  </article>
+</main>
+
+<footer class="wrap pie">
+  <span><img src="/assets/logo.svg" alt="">Lumbra · herramientas de Enzo Pazos, músico y productor</span>
+  <span>Luz cálida en la sombra.</span>
+</footer>
+
+<a href="#contador" class="volver" id="volver" hidden>↑ Volver a tu letra</a>
+
+<script src="/assets/rimas.js"></script>
+<script src="/assets/silabas.js"></script>
+<script>
+(function () {
+  var texto = document.getElementById('texto');
+  var caja = document.getElementById('resultados');
+  var estado = document.getElementById('estado');
+  var bCopiar = document.getElementById('copiar');
+  var bBorrar = document.getElementById('borrar');
+  var CLAVE = 'lumbra-silabas';
+  var cambios = {};
+  var EJEMPLO = '[Estrofa]\nSe apagó la luz del bar\ny me queda media vida\npara aprender a olvidar\nque te fuiste sin una despedida\n\n[Estribillo]\nDéjame una luz prendida\npor si vuelvo a tropezar';
+
+  function el(tag, attrs, t) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (t != null) e.textContent = t;
+    return e;
+  }
+  function plural(n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); }
+
+  // El navegador puede tener el almacenamiento bloqueado: entonces no se guarda y ya está.
+  function guardar() {
+    try {
+      if (texto.value.trim()) localStorage.setItem(CLAVE, JSON.stringify({ t: texto.value, c: cambios }));
+      else localStorage.removeItem(CLAVE);
+    } catch (e) {}
+  }
+
+  function filaVerso(v, medida, n) {
+    var f = el('div', { 'class': 'verso' });
+    if (v.vacio) {
+      f.appendChild(el('div', { 'class': 'num' }, '–'));
+      f.appendChild(el('div', { 'class': 'silabas' }, v.original));
+      f.appendChild(el('div', { 'class': 'detalle' }, v.avisos.join(' ') || 'Aquí no encuentro sílabas.'));
+      return f;
+    }
+    f.appendChild(el('div', { 'class': 'num', title: 'Sílabas métricas' }, v.metricas));
+    var s = el('div', { 'class': 'silabas' });
+    v.silabas.forEach(function (x, i) {
+      if (i) {
+        var u = v.uniones[i - 1];
+        if (u.posible) {
+          var rotulo = (u.unida ? 'Separar ' : 'Unir ') + '«' + v.silabas[i - 1].texto + '» y «' + x.texto + '»';
+          var b = el('button', { type: 'button', 'class': 'union', 'aria-pressed': String(u.unida), 'aria-label': rotulo, title: rotulo, 'data-u': n + '-' + (i - 1) });
+          b.appendChild(el('span'));
+          b.addEventListener('click', function () {
+            var c = cambios[v.original] = cambios[v.original] || {};
+            if (!u.unida === u.propuesta) delete c[i - 1]; else c[i - 1] = !u.unida;
+            pintar();
+            var otro = caja.querySelector('[data-u="' + b.getAttribute('data-u') + '"]');
+            if (otro) otro.focus({ preventScroll: true });
+          });
+          s.appendChild(b);
+        } else s.appendChild(el('span', { 'class': u.entrePalabras ? 'hueco' : 'guion' }, u.entrePalabras ? '' : '-'));
+      }
+      s.appendChild(el('span', { 'class': 's' + (x.tonica ? ' tonica' : '') }, x.texto));
+    });
+    f.appendChild(s);
+
+    if (medida && v.metricas !== medida) {
+      var d = v.metricas - medida;
+      f.appendChild(el('div', { 'class': 'difiere' }, (d > 0 ? '+' : '−') + Math.abs(d) + ' que el resto'));
+    }
+    var det = el('div', { 'class': 'detalle' });
+    var partes = [plural(v.cantadas, 'cantada', 'cantadas'), 'acaba en ' + v.final + (v.ajuste ? ' (' + (v.ajuste > 0 ? '+1' : '−1') + ')' : '')];
+    if (LumbraSilabas.NOMBRES[v.metricas]) partes.push(LumbraSilabas.NOMBRES[v.metricas]);
+    det.appendChild(document.createTextNode(partes.join(' · ') + ' · '));
+    det.appendChild(el('a', { href: '/rimas/?p=' + encodeURIComponent(v.ultima) }, 'rimas con ' + v.ultima));
+    if (v.avisos.length) det.appendChild(document.createTextNode(' · ' + v.avisos.join(' ')));
+    f.appendChild(det);
+    return f;
+  }
+
+  function pintar() {
+    var hay = !!texto.value.trim();
+    bCopiar.hidden = bBorrar.hidden = !hay;
+    guardar();
+    caja.innerHTML = '';
+    caja.hidden = !hay;
+    estado.hidden = !hay;
+    if (!hay) { estado.textContent = ''; return; }
+
+    var estrofas = LumbraSilabas.letra(texto.value, cambios), total = 0, n = 0;
+    var ley = el('p', { 'class': 'leyenda' });
+    [['tonica', 'clara', ' lleva el acento'], ['signo', '‿', ' van juntas'], ['signo', '⋮', ' van separadas']].forEach(function (x) {
+      var i = el('span'); i.appendChild(el('span', { 'class': x[0] }, x[1])); i.appendChild(document.createTextNode(x[2])); ley.appendChild(i);
+    });
+    ley.appendChild(el('span', null, 'Toca una unión para cambiarla.'));
+    caja.appendChild(ley);
+
+    estrofas.forEach(function (e) {
+      var g = el('div', { 'class': 'estrofa' });
+      if (e.etiqueta || e.medida) {
+        var c = el('div', { 'class': 'estrofa-cab' });
+        c.appendChild(el('h2', null, e.etiqueta || 'Estrofa'));
+        if (e.medida) c.appendChild(el('span', null, 'Medida que más se repite: ' + e.medida));
+        g.appendChild(c);
+      }
+      e.versos.forEach(function (v) { total++; g.appendChild(filaVerso(v, e.medida, n++)); });
+      caja.appendChild(g);
+    });
+    estado.textContent = plural(total, 'verso', 'versos') + '. El número grande son las sílabas métricas.';
+  }
+
+  var espera;
+  texto.addEventListener('input', function () { clearTimeout(espera); espera = setTimeout(pintar, 180); });
+  document.getElementById('ejemplo').addEventListener('click', function () {
+    if (texto.value.trim() && texto.value !== EJEMPLO && !confirm('El ejemplo sustituye a la letra que tienes escrita. ¿Seguir?')) return;
+    texto.value = EJEMPLO; cambios = {}; pintar();
+  });
+  bBorrar.addEventListener('click', function () {
+    if (texto.value !== EJEMPLO && !confirm('¿Borrar la letra? No se puede recuperar.')) return;
+    texto.value = ''; cambios = {}; pintar(); texto.focus();
+  });
+  bCopiar.addEventListener('click', function () {
+    var salida = LumbraSilabas.letra(texto.value, cambios).map(function (e) {
+      return (e.etiqueta ? ['[' + e.etiqueta + ']'] : []).concat(e.versos.map(function (v) {
+        return (v.vacio ? '–' : v.metricas) + '\t' + v.original;
+      })).join('\n');
+    }).join('\n\n');
+    var listo = function (t) { bCopiar.textContent = t; setTimeout(function () { bCopiar.textContent = 'Copiar con números'; }, 1800); };
+    if (!navigator.clipboard) { listo('No se puede copiar aquí'); return; }
+    navigator.clipboard.writeText(salida).then(function () { listo('Copiado'); }, function () { listo('No se ha podido copiar'); });
+  });
+
+  var volver = document.getElementById('volver');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { volver.hidden = e[0].isIntersecting || e[0].boundingClientRect.top > 0; })
+      .observe(document.getElementById('contador'));
+  }
+
+  try {
+    var g = JSON.parse(localStorage.getItem(CLAVE));
+    if (g && typeof g.t === 'string') { texto.value = g.t; cambios = g.c || {}; }
+  } catch (e) {}
+  pintar();
+
+  // El diccionario solo sirve para poner tildes olvidadas: sin él, todo lo demás funciona.
+  fetch('/datos/palabras-es.txt').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (t) { LumbraSilabas.usarDiccionario(t); if (texto.value.trim()) pintar(); }).catch(function () {});
+})();
+</script>
+</body>
+</html>
