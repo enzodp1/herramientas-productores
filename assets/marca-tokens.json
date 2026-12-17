@@ -16,7 +16,7 @@
       {"name": "lumbre", "value": {"oscuro": "#F2A541", "claro": "#C9771F"}, "usage": "La luz de la marca, ámbar de filamento. Rellenos: botón principal, el foco de luz de cada pantalla, el cono del logo. Una sola fuente de luz por vista. En claro no se usa para texto."},
       {"name": "lumbre-texto", "value": {"oscuro": "#F2A541", "claro": "#9A520C"}, "usage": "Enlaces y texto destacado en ámbar sobre sombra o sombra-alta (9:1 oscuro, 4,9:1 claro)."},
       {"name": "sobre-lumbre", "value": {"oscuro": "#1A1108", "claro": "#1A1108"}, "usage": "Texto e iconos encima de un relleno lumbre (9:1 oscuro, 5,4:1 claro). Nunca blanco sobre ámbar."},
-      {"name": "brasa", "value": {"oscuro": "#E0813A", "claro": "#A84F14"}, "usage": "Acento secundario, el naranja de la brasa: estados activos, el control Lumbre de los plugins, detalles. Legible como texto sobre sombra (6,6:1 y 4,6:1)."},
+      {"name": "brasa", "value": {"oscuro": "#E0813A", "claro": "#A84F14"}, "usage": "Acento secundario, el naranja de la brasa: estados activos, la perilla Filamento de los plugins, detalles. Legible como texto sobre sombra (6,6:1 y 4,6:1)."},
       {"name": "tungsteno", "value": {"oscuro": "#FFD98A", "claro": "#F2C66B"}, "usage": "El punto más caliente: el filamento, el centro de un resplandor, el indicador encendido. Solo en piezas pequeñas."},
       {"name": "halo", "value": {"oscuro": "#3A2612", "claro": "#F8DDB0"}, "usage": "Tinte ámbar suave para la zona iluminada: fondo de la herramienta activa o del resultado. El texto va en texto."},
       {"name": "noche", "value": {"oscuro": "#7F93C9", "claro": "#3E4F86"}, "usage": "Contrapunto frío, el azul de la noche fuera de la ventana. Muy poco: etiquetas de idioma, gráficos de comparación. Nunca compite con lumbre."},

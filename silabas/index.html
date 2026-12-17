@@ -25,7 +25,7 @@
   <p class="miga"><a href="/">Inicio</a> / Contador de sílabas</p>
 
   <div class="cab-tool">
-    <p class="etiqueta" style="color:var(--ambar)">LETRA</p>
+    <p class="etiqueta" style="color:var(--lumbre-texto)">LETRA</p>
     <h1>Contador de sílabas métricas</h1>
     <p>Pega tu letra o tu poema y te digo cuántas sílabas tiene cada verso, con las sinalefas ya contadas. Si un verso se sale de la medida del resto, lo verás al momento.</p>
   </div>
@@ -44,7 +44,7 @@
     </div>
     <a href="#como-funciona" class="ir-info">Cómo se cuentan las sílabas de un verso ↓</a>
     <p class="estado" id="estado" aria-live="polite" hidden></p>
-    <div class="resultados" id="resultados" hidden></div>
+    <div class="resultados con-luz" id="resultados" hidden></div>
   </section>
 
   <article class="texto-largo" id="como-funciona">
@@ -142,7 +142,10 @@
     }
     f.appendChild(el('div', { 'class': 'num', title: 'Sílabas métricas' }, v.metricas));
     var s = el('div', { 'class': 'silabas' });
+    var grupo = null; // cada palabra va en un bloque que no se parte entre líneas
     v.silabas.forEach(function (x, i) {
+      if (x.inicio) grupo = el('span', { 'class': 'palabra' });
+      var sitio = x.inicio ? s : grupo;
       if (i) {
         var u = v.uniones[i - 1];
         if (u.posible) {
@@ -156,10 +159,11 @@
             var otro = caja.querySelector('[data-u="' + b.getAttribute('data-u') + '"]');
             if (otro) otro.focus({ preventScroll: true });
           });
-          s.appendChild(b);
-        } else s.appendChild(el('span', { 'class': u.entrePalabras ? 'hueco' : 'guion' }, u.entrePalabras ? '' : '-'));
+          sitio.appendChild(b);
+        } else sitio.appendChild(el('span', { 'class': u.entrePalabras ? 'hueco' : 'guion' }, u.entrePalabras ? '' : '-'));
       }
-      s.appendChild(el('span', { 'class': 's' + (x.tonica ? ' tonica' : '') }, x.texto));
+      grupo.appendChild(el('span', { 'class': 's' + (x.tonica ? ' tonica' : '') }, x.texto));
+      if (x.inicio) s.appendChild(grupo);
     });
     f.appendChild(s);
 

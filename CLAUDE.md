@@ -4,11 +4,11 @@ Web de Enzo Pazos (músico, compositor y productor). Herramientas gratuitas de o
 
 Resumen completo de decisiones del proyecto (marca, negocio, lista de herramientas): doc del Proyecto de Claude `claude/web-herramientas-resumen.md`.
 
-## Estado actual (3 dic 2026)
+## Estado actual (17 dic 2026)
 - Publicada en **https://lumbraa.netlify.app** (Netlify, proyecto `lumbraa`, se publica sola desde `main`).
 - Oculta a buscadores: `<meta name="robots" content="noindex, nofollow">` en cada página + `robots.txt` con `Disallow: /`. Se comparte por enlace solo para pruebas con colegas. Quitar ambas cosas es el paso de lanzamiento (junto con dominio y Search Console), y solo cuando Enzo lo diga.
 - Dominio: sin comprar. Se compra cuando la web funcione como Enzo quiere.
-- Solo hay una herramienta: el **buscador de rimas** (`/rimas/`).
+- Herramientas: **buscador de rimas** (`/rimas/`) y **contador de sílabas** (`/silabas/`).
 
 ## Cómo trabajar en este repo
 - Web estática: HTML, CSS y JS sin framework ni paso de build. Netlify publica la carpeta raíz (`netlify.toml`).
@@ -29,10 +29,11 @@ Resumen completo de decisiones del proyecto (marca, negocio, lista de herramient
 
 ## Marca y diseño
 - Nombre **Lumbra** (lumbre + umbra: luz cálida en la sombra). Concepto: calidez, lámparas de luz cálida.
-- Paleta: fondo #14100C, panel #1F1813, bordes #3D3026 / #7A6450, texto #F2E6D6, texto suave #B5A08A, ámbar #F2A541 (una sola fuente de luz por pantalla), ámbar claro #FFD98A, brasa #E0813A, resplandor #3A2612, contrapunto azul mínimo #7F93C9.
+- Paleta: los tokens del brandbook, con sus mismos nombres (`--sombra`, `--lumbre`, `--brasa`…), en `:root` de `assets/estilo.css`. No se añaden colores sueltos.
+- Una sola fuente de luz por pantalla: el botón principal o el resultado. `--noche` solo en el selector de idioma.
 - Tipografías: Fraunces (títulos), Instrument Sans (texto), JetBrains Mono (datos y resultados).
 - Tokens completos del brandbook: `assets/marca-tokens.json`. Variables CSS ya aplicadas en `assets/estilo.css` (`:root`).
-- Logo: opción A "pantalla iluminada" (`assets/logo.svg`).
+- Logo: opción A con textura (`assets/logo.svg`).
 - Plugins (para cuando existan en la web): perilla común **Filamento** (EN: Filament), aspecto analógico. Nombres: [lámpara] + [tipo]: Candil Sat (saturador, el primero), Quinqué EQ, Farol Comp, Linterna Delay, Fanal Verb.
 - Brandbook: https://claude.ai/artifact/3T35pUzY7scM1VFqXGcbgS · Diseño web de referencia (borrador para aprobar la marca, no para copiar entero): https://claude.ai/artifact/Fa2jFQM3bcSkxm6GqGnf2F
 - Si el chat del brandbook entrega instrucciones de marca nuevas, mandan sobre esta sección.
@@ -46,6 +47,11 @@ Resumen completo de decisiones del proyecto (marca, negocio, lista de herramient
 - `datos/vectores-es.bin` — vectores de significado para el filtro por contexto (ver README).
 - `404.html`, `robots.txt`, `netlify.toml`.
 
+## Contador de sílabas: cómo funciona
+- `assets/silabas.js` usa `analizar()` de `rimas.js` para vocales, diptongos y acento, y añade corte en sílabas, sinalefa y regla del acento final.
+- Sinalefa: une vocal con vocal (h muda) salvo pausa fuerte, hie-/hue-, palabra acabada en -y o dos vocales acentuadas. La conjunción «y» entre vocales se va con la siguiente. Cada unión se puede cambiar a mano.
+- La letra y los cambios se guardan solo en el navegador (`localStorage`, clave `lumbra-silabas`).
+
 ## Buscador de rimas: cómo funciona
 - Sílaba tónica por reglas del español (tilde; si no, llana si acaba en vocal, n o s; si no, aguda). Diptongos e hiatos, u muda en que/qui/gue/gui, y final como vocal.
 - Consonante: coincide el sonido desde la vocal tónica (b=v, h muda, ce/ci=z, distingue s/z como en España). Asonante: solo las vocales desde la tónica; en diptongos átonos cuenta la vocal fuerte.
@@ -54,7 +60,7 @@ Resumen completo de decisiones del proyecto (marca, negocio, lista de herramient
 
 ## Siguientes herramientas (orden acordado)
 1. ~~Buscador de rimas~~ (hecho)
-2. Contador de sílabas métricas (con sinalefa) — reutiliza el motor de `rimas.js`
+2. ~~Contador de sílabas métricas~~ (hecho)
 3. Calculadora de delay y reverb por BPM — candidata a primera herramienta en inglés
 4. Generador de progresiones de acordes con MIDI (reggaetón, pop, trap…)
 5. Detector de BPM y tonalidad (el audio no sale del navegador)
